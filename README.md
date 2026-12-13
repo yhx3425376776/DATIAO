@@ -64,6 +64,8 @@ npm run dev
 # → http://127.0.0.1:5173
 ```
 
+> Windows PowerShell 如果提示“禁止运行 npm.ps1”，把命令改成 `npm.cmd run dev` 即可。
+
 也可以使用任意静态服务器：
 
 ```bash

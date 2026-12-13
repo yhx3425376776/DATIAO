@@ -29,6 +29,8 @@ npm run dev
 # → http://127.0.0.1:5173
 ```
 
+> Windows PowerShell 若提示禁止运行 `npm.ps1`，请使用 `npm.cmd run server:seed`、`npm.cmd run server` 等写法。
+
 健康检查：
 
 ```bash
