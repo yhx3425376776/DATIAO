@@ -209,9 +209,12 @@ async function main() {
     method: 'PATCH',
     body: {
       description: 'WorkManage · 基于 Web 的课题组项目进度同步管理测试版',
-      homepage: pagesUrl,
-      topics: ['research', 'project-management', 'gantt', 'github-pages', 'workmanage']
+      homepage: pagesUrl
     }
+  }).catch(() => {});
+  await api(`/repos/${owner}/${repoName}/topics`, {
+    method: 'PUT',
+    body: { names: ['research', 'project-management', 'gantt', 'github-pages', 'workmanage'] }
   }).catch(() => {});
 
   console.log(`\n  Pages URL: ${pages?.html_url || pagesUrl}`);
