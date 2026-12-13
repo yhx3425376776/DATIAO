@@ -1,0 +1,12 @@
+{
+  "name": "workmanage-datiao",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "WorkManage · 课题组项目进度同步管理测试版",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "deploy": "node scripts/deploy-github.mjs"
+  }
+}

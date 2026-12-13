@@ -1,0 +1,11 @@
+# Local verification artifacts
+shots/
+docs/screenshots/*.tmp
+node_modules/
+.env
+.env.*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
