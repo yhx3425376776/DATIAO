@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    ports:
+      - "8787:8787"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8787
+      DATABASE_PATH: /data/workmanage.db
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://127.0.0.1:5173}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SESSION_DAYS: ${SESSION_DAYS:-30}
+      TRUST_PROXY: "1"
+    volumes:
+      - workmanage-data:/data
+    restart: unless-stopped
+
+volumes:
+  workmanage-data:

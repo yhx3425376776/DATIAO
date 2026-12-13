@@ -7,6 +7,12 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
+    "server": "node server/src/index.js",
+    "server:seed": "node server/src/seed.js --reset",
+    "server:test": "node --test server/test/*.test.js",
     "deploy": "node scripts/deploy-github.mjs"
+  },
+  "engines": {
+    "node": ">=22.5"
   }
 }

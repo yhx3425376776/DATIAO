@@ -1,0 +1,15 @@
+.git
+.gitignore
+node_modules
+shots
+docs
+datiao-src
+output
+report
+refs
+vendor
+*.docx
+*.pdf
+*.zip
+*.mp4
+*.png

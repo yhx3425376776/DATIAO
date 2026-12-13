@@ -72,6 +72,28 @@ python -m http.server 5173
 
 > 不要直接双击 `index.html`：应用使用 ES Modules，`file://` 协议下浏览器会阻止模块加载。
 
+## 后端（多用户 / 云同步）
+
+仓库新增了一个可直接运行的参考后端 [`server/`](server/README.md)，用 Node.js 内置模块实现，零 npm 依赖：
+
+- 邮箱 + 密码注册 / 登录，`scrypt` 密码哈希，HttpOnly 会话 Cookie
+- 小程序 / API 客户端可使用 `X-WM-Client: api` + Bearer Token
+- 项目、任务、子任务、评论、评分、通知的服务端 CRUD
+- 服务端权限校验：低于 60 分禁止创建任务，非项目成员无法越权访问
+- `GET /api/sync` 全量快照 + ETag `304`，`GET /api/events` SSE 变更通知
+- SQLite WAL 持久化，演示数据与前端一致（5 个账号、3 个项目、17 个任务）
+- Node 原生测试、Dockerfile 与部署说明
+
+```bash
+npm run server:seed   # 生成演示数据库
+npm run server        # http://127.0.0.1:8787
+npm run server:test   # 8 组 API 测试
+```
+
+演示账号密码统一为 `workmanage`，例如 `liuzhiyuan@sspu.edu.cn`（58 分，用来验证创建任务会被服务端拒绝）。
+
+> GitHub Pages 仍然只托管静态前端；后端需要单独部署到 VPS / 容器 / 云托管。当前线上页面保持“本地演示模式”以避免依赖尚未部署的 API，`server/` 已可直接运行。完整架构、API、前端接入步骤和生产化清单见 **[server/README.md](server/README.md)**。
+
 ## 技术实现
 
 - 原生 **HTML / CSS / JavaScript (ES Modules)**，无框架、无 CDN 依赖。
@@ -93,10 +115,16 @@ DATIAO/
 │   │   ├── ui.js            # 通用 UI 工具与 SVG 图表
 │   │   └── icons.js         # 本地图标集
 │   └── img/                 # Logo / favicon
+├── server/                  # 可运行后端参考实现（Node 内置模块 + SQLite）
+│   ├── src/                 # 认证、路由、领域逻辑、SSE、种子
+│   ├── test/api.test.js     # 8 组 API 测试
+│   ├── Dockerfile
+│   └── README.md            # 后端架构 / API / 接入 / 生产化清单
 ├── docs/screenshots/        # README 截图
 ├── scripts/
 │   ├── serve.mjs            # 零依赖本地服务器
 │   └── deploy-github.mjs    # GitHub API 部署脚本
+├── docker-compose.yml
 └── package.json
 ```
 

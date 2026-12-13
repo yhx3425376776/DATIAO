@@ -29,13 +29,23 @@ const INCLUDE = [
   /^package\.json$/,
   /^\.nojekyll$/,
   /^\.gitignore$/,
+  /^\.dockerignore$/,
   /^assets\//,
   /^docs\//,
+  /^server\//,
+  /^docker-compose\.yml$/,
   /^scripts\/serve\.mjs$/,
   /^scripts\/deploy-github\.mjs$/
 ];
 
 function includeFile(relativePath) {
+  if (
+    relativePath.startsWith('server/data/')
+    || relativePath === 'server/.env'
+    || /\.(db|db-wal|db-shm|log)$/.test(relativePath)
+  ) {
+    return false;
+  }
   return INCLUDE.some((pattern) => pattern.test(relativePath));
 }
 
